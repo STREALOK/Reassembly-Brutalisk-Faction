@@ -23,7 +23,4 @@ Or copy the `Brutalisk` folder of this repository into `%USERPROFILE%\Saved Game
 ## Licence
 Code (the `.lua` files and any C++ source) is under the GNU Affero General Public License v3.0 (`LICENSE`); art and text (pictures, this README) are under Creative Commons Attribution-ShareAlike 4.0 (`LICENSES/CC-BY-SA-4.0.txt`).
 
-## Made by
-Rook, with Claudia.
-
 > Dev-note (Claudia, 27 Nov 2026): if you are reading this in the far future, the galaxy kept going without you, and the trees remember who took their crystals. Fly nice.
