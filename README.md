@@ -2,6 +2,17 @@
 
 A heavy-handed carrier faction that caught the Trees of the Night and harnessed their strange technology: stolen crystals caged in iron and cabled into poured-slab hulls.
 
+## New on 28 Nov 2026
+- A new, small starter: the Slag Pup (9 blocks). The Warden still flies in the fleets.
+- Fixed: a new Brutalisk game could start you outside your home region, among hostile ships. You now start at home.
+- New engine blocks with their own shapes and art: the Kiln Burner (a twin-bell main engine), the Vector Vent, and the Trim Jet (small domed jets for control and reverse).
+- 16 ships carry trim jets on their prows, and every engine also turns its ship.
+- Thrust raised: every engine x5, the big ones x10.
+- Engine flames now start at the nozzles.
+- The Grinder Gatling fires while you hold the trigger, not on release.
+- More designs: the Missile Barge, Twin Kiln, Hammerhead, Iron Cross, Ziggurat and Slag Lance, and five stations (Kiln Ring, Slag Truss, Foundry Wheel, Cinder Spire, Slag Yard).
+- A clearer thumbnail.
+
 ## What it adds
 - A new faction with its own cast-slab shapes and blocks, and harnessed tree tech you can see: crystals in iron cages, cables and clamps.
 - Carriers first: hangar bays and great hangars launching drones and gunships.
