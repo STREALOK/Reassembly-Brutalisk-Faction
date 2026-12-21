@@ -63,6 +63,8 @@ Run `node Ironworks/check.mjs` with a recent Node.js release. No packages are re
 - **Clearance** — Check a straight 80-unit path at each launcher's payload width, a 30-unit path two units wide at each exhaust and a 400-unit path four units wide along each rail or Hornet bore. Mobile hulls need thrust components in all four cardinal directions. The stations use Kiln Cores without engines.
 - **Estimates** — `matches` counts compatible port pairs. `demand` adds cannon power per shot times firing rate, laser power and launcher power divided by replication time. `generation` sums listed generator output. This comparison omits shield recharge, charge timing, construction and actual firing duty. `mass` estimates area times density. `thrust` sums straight-ahead external engines. `arm` measures their lateral offset from the estimated mass centre using block origins.
 
+The checker also reads the older hulls from `Brutalisk/ships` and verifies the starter filename, physical connections, command location, overlap and clearance. The four-direction thrust, stationary core and sustained-power requirements above apply only to the Ironworks designs and refits. The older fleet includes burst weapons and mobile factories.
+
 The checker cannot predict AI aim, moving launch trajectories, turret arcs, factory behaviour, frame rate or the game's final mass and power rules. Its tolerances are engineering assumptions for these files.
 
 ## Credits and licence

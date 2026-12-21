@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 
 // Static checks for the Ironworks layouts. Run from the repository root.
 // Uses only the fields and table forms present in this mod's generated Lua.
@@ -70,7 +70,7 @@ function makeInspector(blockText, shapeText) {
       .map(([u,v]) => [p.x+u*p.nx-v*p.ny,p.y+u*p.ny+v*p.nx])
     return {vertices,edges:edgesOf(vertices)}
   }
-  function inspect(rows) {
+  function inspect(rows, {geometryOnly = false} = {}) {
     const parts = rows.map(geometry), errors = []
     const links = parts.map(() => new Set())
     let matches = 0, mass = 0, my = 0, points = 0, generation = 0, demand = 0, storage = 0
@@ -117,6 +117,9 @@ function makeInspector(blockText, shapeText) {
     for (const i of visited) for (const j of links[i]) visited.add(j)
     for (const i of links.keys()) if (!visited.has(i)) errors.push('disconnected '+label(i))
     if (![18800,18815,18870].includes(parts[0]?.kind.id)) errors.push('missing faction core')
+    // Older hulls include burst loads, mobile factories and ships without strafing jets.
+    // Check their physical mounts and clearances before applying Ironworks balance rules.
+    if (geometryOnly) return {errors, blocks:parts.length, matches}
     if (demand > generation) errors.push('steady load exceeds generation')
     const jets = parts.filter(p => p.kind.thrust && !p.kind.has('COMMAND'))
     const force = (axis) => Math.round(jets.reduce((sum,p) =>
@@ -135,17 +138,21 @@ function makeInspector(blockText, shapeText) {
   return {inspect, types, geometry}
 }
 
-function parseLayout(name, source) {
+function parseLayout(name, source, legacy = false) {
+  const author = legacy ? 'Claudia for Rook' : 'Ironworks'
   const lines = source.trim().split(/\r?\n/).map(l => l.trim())
-  if (lines.shift() !== '{data={name="'+name+'", author="Ironworks"},' ||
+  if (lines.shift() !== '{data={name="'+name+'", author="'+author+'"},' ||
       lines.shift() !== 'blocks={' || lines.pop() !== '}}' || !lines.length)
     throw Error('Unexpected layout wrapper in '+name)
   const line = /^\{(188\d\d), \{(-?\d+\.\d{3}), (-?\d+\.\d{3})\}, (-?\d+\.\d{4})(, command=\{faction=88\})?\},$/
   return lines.map((row,i) => {
+    // Two civilian designs also set behaviour and storage on the command block.
+    if (legacy && i===0) row = row.replace(/, flags=PACIFIST\|CAUTIOUS(?:, resourceCapacity=1200)?\}/, '}')
     const match = row.match(line)
     if (!match) throw Error(name+': invalid placement on line '+(i+3))
     const [,id,x,y,a,command] = match
-    if (!!command !== (i===0 && (+id===18815 || +id===18870)))
+    const needsCommand = i===0 && (+id===18815 || +id===18870)
+    if (legacy ? (command && i!==0) : !!command !== needsCommand)
       throw Error(name+': unexpected command data on line '+(i+3))
     return {id:+id,x:+x,y:+y,a:+a}
   })
@@ -168,7 +175,7 @@ const refits = [
   ["Ore Exchange", "Cold Storage", 18875, 18857]
 ]
 
-function checkFleet(read) {
+function checkFleet(read, shipFiles) {
   const {inspect} = makeInspector(read('blocks.lua'),read('shapes.lua'))
   const names = [
     'Rivet Gun', 'Bolt Cutter', 'Ladle Crane', 'Lock Gate',
@@ -183,6 +190,18 @@ function checkFleet(read) {
     if (errors.length) throw Error(name+'\n'+errors.join('\n'))
     results.push({name,...result})
   }
+
+  const legacy = []
+  for (const file of shipFiles) {
+    const name = /^88_(.+)\.lua$/.exec(file)?.[1]
+    if (!name || names.includes(name)) continue
+    const rows = parseLayout(name,read('ships/'+file),true)
+    const {errors,blocks,matches} = inspect(rows,{geometryOnly:true})
+    if (errors.length) throw Error(name+'\n'+errors.join('\n'))
+    legacy.push({name,blocks,matches})
+  }
+  const start = read('factions.lua').match(/\bstart="([^"]+)"/)?.[1]
+  if (!start || !shipFiles.includes(start+'.lua')) throw Error('Missing playable starter')
 
   // Every refit changes a single block type at all its existing positions.
   for (const [name,alt,from,to] of refits) {
@@ -210,14 +229,19 @@ function checkFleet(read) {
   rejects('obstructed bore', part(18865,42), part(18802,84))
   rejects('disconnected', part(18873,5,19)) // plain face cannot feed a gantry
   rejects('disconnected', part(18806,19,5)) // an exhaust is not a mount
-  return {results,options}
+  return {results,options,legacy}
 }
 
 const root = new URL('../Brutalisk/',import.meta.url)
-const {results,options} = checkFleet(file => readFileSync(new URL(file,root),'utf8'))
+const {results,options,legacy} = checkFleet(
+  file => readFileSync(new URL(file,root),'utf8'),
+  readdirSync(new URL('ships/',root))
+)
 const [flag,name] = process.argv.slice(2)
 if (!flag) {
   console.table(results)
+  console.log('Also checked '+legacy.length+' older hulls ('+legacy.reduce((n,r) => n+r.blocks,0)+
+    ' placements) for connections, overlap and clearance.')
   const base = results.filter(r => !options.has(r.name))
   console.log('Checked '+base.reduce((n,row) => n+row.blocks,0)+' base placements, '+
     options.size+' optional refits and seven negative fixtures.')

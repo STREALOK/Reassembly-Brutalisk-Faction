@@ -2,8 +2,14 @@
 
 A heavy-handed carrier faction that caught the Trees of the Night and harnessed their strange technology: stolen crystals caged in iron and cabled into poured-slab hulls.
 
+## Engine mount corrections, 21 Dec 2026
+
+Sixteen older designs now attach their Trim Jets by the mounting face, with the exhaust facing away from the hull. Gantry Carrier moves its side jets to the keel to clear both gantries. Slag Pup's main Kiln Burner now meets a rear socket. The same blocks, point costs and ship filenames are retained.
+
+Run `node Ironworks/check.mjs` from the repository root for the static fleet checks. Test a fresh Slag Pup in Sandbox for forward thrust, steering and drift under full power. Its single engine sits five units off the centreline. On Gantry Carrier, check that strafing leaves both launch paths clear. Existing saved copies may retain their old layout.
+
 ## New on 28 Nov 2026
-- A new, small starter: the Slag Pup (9 blocks). The Warden still flies in the fleets.
+- A new, small starter: the Slag Pup (11 blocks). The Warden still flies in the fleets.
 - Fixed: a new Brutalisk game could start you outside your home region, among hostile ships. You now start at home.
 - New engine blocks with their own shapes and art: the Kiln Burner (a twin-bell main engine), the Vector Vent, and the Trim Jet (small domed jets for control and reverse).
 - 16 ships carry trim jets on their prows, and every engine also turns its ship.
