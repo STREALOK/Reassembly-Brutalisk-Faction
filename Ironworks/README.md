@@ -25,7 +25,7 @@ Each drawing uses the actual block positions and rotations, with simplified symb
 
 ## Field trials
 
-Use the [usual Brutalisk installation](../README.md#install) with the branch copy of the mod. If you already have a copy installed, add just the eight linked ship files to a test copy. Enable only one copy of Brutalisk at a time. The mod needs no extra runtime. The starter, block definitions, faction settings and fortress list are unchanged. Bell Foundry and Ore Exchange are station blueprints for manual trials. They have no new region spawn entries.
+Use the [usual Brutalisk installation](../README.md#install) with the branch copy of the mod. If you already have a copy installed, add just the eight linked ship files to a test copy. Enable only one copy of Brutalisk at a time. The mod needs no extra runtime. The starter, block definitions and faction settings are unchanged. Since 27 December 2026 Bell Foundry and Ore Exchange are on Brutalisk's fortress list, so they also stand in its regions on their own.
 
 1. **Clipping test** — Fly Rivet Gun across Bolt Cutter's nose. Check for a clean straight torpedo launch while the missiles turn in from outside.
 2. **Stopping test** — Accelerate Lock Gate, reverse and fire at a hull narrower than the gap between the rails. Compare one-barrel aim with a centred salvo.

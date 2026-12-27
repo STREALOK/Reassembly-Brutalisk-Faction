@@ -1,5 +1,7 @@
 # Brutalisk
 
+> **Work in progress.** Ships, stations and numbers still change between updates.
+
 A heavy-handed carrier faction that caught the Trees of the Night and harnessed their strange technology: stolen crystals caged in iron and cabled into poured-slab hulls.
 
 ## New on 28 Nov 2026
